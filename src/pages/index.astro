@@ -27,7 +27,7 @@ const replayAsk = (title: string) =>
             <p class="when-date" data-local-date>{hostDate}</p>
             <p class="when-time"><span data-local-time>{hostTime}</span> <span class="mono" data-local-zone></span></p>
           </div>
-          <p class="mono when-host" data-host-note hidden>That's {hostTime} for the hosts</p>
+          <p class="mono when-host" data-host-note data-host-zone={webinar.hostTimeZone} hidden>That's {hostTime} for the hosts</p>
         </div>
         <div class="actions">
           <a class="btn btn-primary" href="#register" data-register-label>Save my seat</a>
@@ -234,14 +234,15 @@ const replayAsk = (title: string) =>
   const start = new Date(hero.dataset.start!);
   const end = new Date(hero.dataset.end!);
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const date = start.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
-  const time = start.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+  const date = start.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const time = start.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   document.querySelectorAll("[data-local-date]").forEach((el) => (el.textContent = date));
   document.querySelectorAll("[data-local-time]").forEach((el) => (el.textContent = time));
   const zoneEl = document.querySelector("[data-local-zone]");
   if (zoneEl) zoneEl.textContent = `your time, ${zone.replace(/_/g, " ")}`;
   const hostNote = document.querySelector<HTMLElement>("[data-host-note]");
-  if (hostNote) hostNote.hidden = false;
+  // Only worth saying when the visitor is in a different zone from the hosts.
+  if (hostNote && hostNote.dataset.hostZone !== zone) hostNote.hidden = false;
 
   const status = document.querySelector<HTMLElement>("[data-status-text]")!;
   const tally = document.querySelector<HTMLElement>("[data-tally]")!;

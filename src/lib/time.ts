@@ -4,15 +4,15 @@ export const start = new Date(webinar.startsAt);
 export const end = new Date(start.getTime() + webinar.durationMinutes * 60_000);
 
 // The time as the host writes it, used before the browser converts it.
-export const hostDate = start.toLocaleDateString("en-US", {
+export const hostDate = start.toLocaleDateString("en-GB", {
   weekday: "long",
-  month: "long",
   day: "numeric",
+  month: "long",
   year: "numeric",
   timeZone: webinar.hostTimeZone,
 });
-export const hostTime = `${start.toLocaleTimeString("en-US", {
-  hour: "numeric",
+export const hostTime = `${start.toLocaleTimeString("en-GB", {
+  hour: "2-digit",
   minute: "2-digit",
   timeZone: webinar.hostTimeZone,
 })} ${webinar.hostTimeZoneLabel}`;
